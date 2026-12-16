@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Humble Game Overview",
+  "version": "0.2.0",
+  "description": "Adds game overviews and custom filters to your Humble Bundle library.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "humble-game-overview@local",
+      "strict_min_version": "127.0",
+      "data_collection_permissions": { "required": ["websiteContent"] }
+    }
+  },
+  "host_permissions": [
+    "https://store.steampowered.com/*",
+    "https://www.humblebundle.com/*"
+  ],
+  "background": { "scripts": ["catalog.js"] },
+  "content_scripts": [
+    {
+      "matches": ["https://www.humblebundle.com/*", "https://humblebundle.com/*"],
+      "js": ["overview.js", "library-filters.js"],
+      "css": ["overview.css", "library-filters.css"]
+    }
+  ]
+}
