@@ -7,6 +7,7 @@ Humble’s new UI was too daft for my liking. I mean, what on earth were you thi
 A Firefox and Floorp add-on that adds a game overview to individual entries in the Humble Bundle library. Open an entry as usual to see its description, cover, screenshots, and available store details. Click a screenshot to open it at full size.
 
 ![Humble library dashboard and custom filters in Floorp](screenshots/overview.png)
+![Humble library Game Info in Floorp](screenshots/game-info.png)
 
 ## Features
 
