@@ -1,3 +1,7 @@
+# Foreword
+
+Humble’s new UI was too daft for my liking. I mean, what on earth were you thinking?! Anyway, thanks to the wonders of modern technology, I’ve spent a few tokens and had this add-on created. Feel free to use the add-on or my code, and suggest changes, but it’d be nice if you could give me a mention. Have fun!
+
 # Humble Game Overview
 
 A Firefox and Floorp add-on that adds a game overview to individual entries in the Humble Bundle library. Open an entry as usual to see its description, cover, screenshots, and available store details. Click a screenshot to open it at full size.
