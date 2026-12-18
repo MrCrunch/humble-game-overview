@@ -1,0 +1,121 @@
+.hgo-dashboard {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: clamp(14px, 2vw, 22px);
+  color: #f3f5ff;
+  background: #192334;
+  border: 1px solid #39465e;
+  border-radius: 14px;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+.hgo-dashboard > header,
+.hgo-dashboard-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.hgo-dashboard > header {
+  justify-content: space-between;
+}
+
+.hgo-dashboard-options label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hgo-dashboard-options select {
+  padding: 5px 8px;
+  color: inherit;
+  background: #111827;
+  border: 1px solid #576580;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.hgo-dashboard h2,
+.hgo-dashboard h3,
+.hgo-dashboard p {
+  margin: 0;
+  color: inherit;
+}
+
+.hgo-dashboard h2 {
+  font: 700 20px/1.3 system-ui, sans-serif;
+}
+
+.hgo-dashboard h3 {
+  margin-bottom: 8px;
+  font: 650 16px/1.3 system-ui, sans-serif;
+}
+
+.hgo-dashboard-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  align-items: start;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.hgo-dashboard-columns > section {
+  min-width: 0;
+  padding: 12px;
+  background: #111827;
+  border-radius: 9px;
+}
+
+.hgo-dashboard ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-height: 288px;
+  overflow: auto;
+}
+
+.hgo-dashboard li {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  padding: 8px 0;
+}
+
+.hgo-dashboard li + li {
+  border-top: 1px solid #313d53;
+}
+
+.hgo-dashboard a {
+  color: #dbc5ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.hgo-dashboard a:focus-visible {
+  outline: 2px solid #dbc5ff;
+  outline-offset: -2px;
+}
+
+.hgo-dashboard-deadline {
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #ffe2a9;
+  background: #473717;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.hgo-dashboard-urgent {
+  color: #ffdae1;
+  background: #651f32;
+}
+
+.hgo-dashboard p.hgo-dashboard-hint {
+  margin-top: 12px;
+  color: #c1ccdf;
+  font-size: 12px;
+}

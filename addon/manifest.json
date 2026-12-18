@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Humble Game Overview",
-  "version": "0.2.0",
-  "description": "Adds game overviews and custom filters to your Humble Bundle library.",
+  "version": "0.3.0",
+  "description": "Adds game overviews, redemption deadlines, and custom filters to your Humble Bundle library.",
   "browser_specific_settings": {
     "gecko": {
       "id": "humble-game-overview@local",
@@ -18,8 +18,8 @@
   "content_scripts": [
     {
       "matches": ["https://www.humblebundle.com/*", "https://humblebundle.com/*"],
-      "js": ["overview.js", "library-filters.js"],
-      "css": ["overview.css", "library-filters.css"]
+      "js": ["overview.js", "library-dashboard.js", "library-filters.js"],
+      "css": ["overview.css", "library-filters.css", "library-dashboard.css"]
     }
   ]
 }

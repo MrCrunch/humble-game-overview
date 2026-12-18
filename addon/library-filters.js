@@ -40,6 +40,7 @@
   panel.append(summary, dropdown);
 
   let list;
+  let dashboard;
   let hidden = new Set();
   let scheduled = false;
 
@@ -94,7 +95,17 @@
     }
     if (best) return best;
     // Native search can replace all rows with results that have no expiry badge.
-    if (list?.container.isConnected && scope.contains(list.container)) return list;
+    if (list && !list.links && list.container.isConnected && scope.contains(list.container)) return list;
+    // A results page can contain only games with no Choice or expiry notice.
+    // Identify each linked game without guessing which surrounding wrapper is a list.
+    const links = [...scope.querySelectorAll('a[href*="/home/library/content/"]')].filter(link =>
+      humbleDashboard.detailLink(link) && search &&
+      (search.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING),
+    );
+    if (links.length) {
+      const sample = links[0];
+      return { container: sample.parentElement, sample, links };
+    }
     return null;
   }
 
@@ -111,11 +122,20 @@
     }
 
     const selected = filters.filter((_, index) => inputs[index].checked);
-    const rows = list ? [...list.container.children].filter(row => resemblesCard(row, list.sample)) : [];
-    const nextHidden = new Set(rows.filter(row => {
-      const entry = classifyRow(row);
-      return !selected.every(filter => filter.matches(entry));
-    }));
+    const rows = !list ? [] : list.links || [...list.container.children].filter(row => resemblesCard(row, list.sample));
+    const entries = rows.map(row => ({ row, ...classifyRow(row) }));
+    if (list) {
+      dashboard ??= humbleDashboard.create(german);
+      // The headline belongs above the results, outside the native card list.
+      const results = list.links ? filterButton.parentElement.parentElement : list.container;
+      if (results.previousElementSibling !== dashboard.panel) results.before(dashboard.panel);
+      dashboard.update(entries);
+    } else {
+      dashboard?.panel.remove();
+    }
+    // Only hide complete cards when the native list structure is recognized.
+    const nextHidden = new Set(list?.links ? [] : entries
+      .filter(entry => !selected.every(filter => filter.matches(entry))).map(entry => entry.row));
     for (const row of hidden) {
       if (!nextHidden.has(row)) row.classList.remove(hiddenClass);
     }
@@ -125,7 +145,7 @@
     const title = selected.length ? `${heading} (${selected.length})` : heading;
     if (summary.textContent !== title) summary.textContent = title;
     const count = rows.length - hidden.size;
-    const message = selected.length && rows.length
+    const message = selected.length && rows.length && !list?.links
       ? t(`${count} of ${rows.length} entries shown on this page`, `${count} von ${rows.length} Einträgen auf dieser Seite sichtbar`)
       : "";
     if (status.textContent !== message) status.textContent = message;
@@ -144,7 +164,7 @@
     schedule();
   });
   new MutationObserver(records => {
-    if (records.some(record => !panel.contains(record.target))) schedule();
+    if (records.some(record => !panel.contains(record.target) && !dashboard?.panel.contains(record.target))) schedule();
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
   window.addEventListener("popstate", schedule);
   schedule();
